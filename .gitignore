@@ -1,0 +1,38 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+*.env
+**/.env
+**/.env.local
+
+# Node modules
+node_modules/
+
+# Build outputs
+dist/
+build/
+target/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Uploads folder
+uploads/
+**/uploads/
+
+# Logs
+*.log
+logs/
+
+# Maven
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
