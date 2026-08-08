@@ -1,15 +1,22 @@
 package com.ritesh.foodbackend.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import java.io.File;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
+
+    @Value("${file.upload-dir}")
+    private String uploadDir;
+
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        String uploadPath = new File(uploadDir).getAbsoluteFile().toURI().toString();
         registry.addResourceHandler("/uploads/**")
-                .addResourceLocations("file:D:/Food Delivery Web App/foodbackend/uploads");
+                .addResourceLocations(uploadPath);
     }
 }
 
