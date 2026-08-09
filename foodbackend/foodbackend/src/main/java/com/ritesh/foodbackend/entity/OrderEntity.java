@@ -1,3 +1,4 @@
+```java
 package com.ritesh.foodbackend.entity;
 
 import com.ritesh.foodbackend.io.OrderItem;
@@ -6,6 +7,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.CollectionId;
+import org.hibernate.annotations.GenericGenerator;
 
 import java.util.List;
 
@@ -16,6 +19,7 @@ import java.util.List;
 @NoArgsConstructor
 @Builder
 public class OrderEntity {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long Id;
@@ -24,16 +28,23 @@ public class OrderEntity {
     private String userAddress;
     private String phoneNumber;
     private String email;
-    @ElementCollection 
-    @CollectionTable( 
+
+    @ElementCollection
+    @CollectionTable(
         name = "order_items",
-         joinColumns = @JoinColumn(name = "order_id") ) 
-         @CollectionId( column = @Column(name = "id"), 
-         type = @org.hibernate.type.LongType.class, 
-         generator = "increment" )
-          @GenericGenerator( name = "increment", 
-          strategy = "increment" )
+        joinColumns = @JoinColumn(name = "order_id")
+    )
+    @CollectionId(
+        column = @Column(name = "id"),
+        type = @org.hibernate.type.LongType.class,
+        generator = "increment"
+    )
+    @GenericGenerator(
+        name = "increment",
+        strategy = "increment"
+    )
     private List<OrderItem> orderedItem;
+
     private double amount;
     private String paymentStatus;
     private String razorpayOrderId;
@@ -41,3 +52,4 @@ public class OrderEntity {
     private String razorpayPaymentId;
     private String orderStatus;
 }
+```
