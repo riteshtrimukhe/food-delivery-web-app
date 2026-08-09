@@ -25,6 +25,10 @@ public class OrderEntity {
     private String phoneNumber;
     private String email;
     @ElementCollection
+    @CollectionTable(
+    name = "order_items",
+    joinColumns = @JoinColumn(name = "order_id")
+)
     private List<OrderItem> orderedItem;
     private double amount;
     private String paymentStatus;
