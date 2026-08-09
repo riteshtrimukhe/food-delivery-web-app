@@ -1,6 +1,4 @@
-```java
 package com.ritesh.foodbackend.entity;
-
 import com.ritesh.foodbackend.io.OrderItem;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -52,4 +50,3 @@ public class OrderEntity {
     private String razorpayPaymentId;
     private String orderStatus;
 }
-```
