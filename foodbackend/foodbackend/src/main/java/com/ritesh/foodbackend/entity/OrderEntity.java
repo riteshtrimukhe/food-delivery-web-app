@@ -24,11 +24,15 @@ public class OrderEntity {
     private String userAddress;
     private String phoneNumber;
     private String email;
-    @ElementCollection
-    @CollectionTable(
-    name = "order_items",
-    joinColumns = @JoinColumn(name = "order_id")
-)
+    @ElementCollection 
+    @CollectionTable( 
+        name = "order_items",
+         joinColumns = @JoinColumn(name = "order_id") ) 
+         @CollectionId( column = @Column(name = "id"), 
+         type = @org.hibernate.type.LongType.class, 
+         generator = "increment" )
+          @GenericGenerator( name = "increment", 
+          strategy = "increment" )
     private List<OrderItem> orderedItem;
     private double amount;
     private String paymentStatus;
