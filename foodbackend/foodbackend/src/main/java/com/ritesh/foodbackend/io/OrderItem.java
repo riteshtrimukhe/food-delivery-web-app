@@ -1,6 +1,6 @@
 package com.ritesh.foodbackend.io;
 
-import jakarta.persistence.Embeddable;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -8,10 +8,15 @@ import lombok.NoArgsConstructor;
 
 @Data
 @Builder
-@Embeddable
+@Entity
+@Table(name = "order_items")
 @AllArgsConstructor
 @NoArgsConstructor
 public class OrderItem {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     private Long foodId;
     private int quantity;
     private double price;

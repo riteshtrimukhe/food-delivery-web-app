@@ -5,8 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.CollectionId;
-import org.hibernate.annotations.GenericGenerator;
 
 import java.util.List;
 
@@ -27,11 +25,8 @@ public class OrderEntity {
     private String phoneNumber;
     private String email;
 
-        @ElementCollection
-    @CollectionTable(
-    name = "order_items",
-    joinColumns = @JoinColumn(name = "order_id")
-)
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @JoinColumn(name = "order_id")
     private List<OrderItem> orderedItem;
 
     private double amount;
