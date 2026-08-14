@@ -17,12 +17,12 @@ public class ImageStorageService {
         String fileName = file.getOriginalFilename();
 
         try {
-            File uploadFolder = new File(uploadDir);
+            File uploadFolder = new File(uploadDir).getAbsoluteFile();
             if (!uploadFolder.exists()) {
                 uploadFolder.mkdirs();
             }
 
-            File destination = new File(uploadFolder, fileName);
+            File destination = new File(uploadFolder, fileName).getAbsoluteFile();
             file.transferTo(destination);
 
             return fileName;
